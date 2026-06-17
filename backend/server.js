@@ -1,4 +1,5 @@
 const express = require('express');
+const cors = require('cors');
 const swaggerUi = require('swagger-ui-express');
 const swaggerJsdoc = require('swagger-jsdoc');
 
@@ -19,6 +20,7 @@ const aiRoutes = require('./routes/aiRoutes');
 const app = express();
 const PORT = process.env.PORT || 5000;
 
+app.use(cors());
 app.use(express.json());
 
 const options = {
@@ -41,19 +43,19 @@ app.get('/health', (_req, res) => {
   res.status(200).json({ success: true, message: 'Server is running' });
 });
 
-app.use('/auth', authRoutes);
-app.use('/videos', videoRoutes);
-app.use('/projects', projectRoutes);
-app.use('/editor', editorRoutes);
-app.use('/templates', templateRoutes);
-app.use('/export', exportRoutes);
-app.use('/payment', paymentRoutes);
-app.use('/admin', adminRoutes);
-app.use('/pricing', pricingRoutes);
-app.use('/contact', contactRoutes);
-app.use('/analytics', analyticsRoutes);
-app.use('/ai', aiRoutes);
-app.use('/', userRoutes);
+app.use('/api/auth', authRoutes);
+app.use('/api/videos', videoRoutes);
+app.use('/api/projects', projectRoutes);
+app.use('/api/editor', editorRoutes);
+app.use('/api/templates', templateRoutes);
+app.use('/api/export', exportRoutes);
+app.use('/api/payment', paymentRoutes);
+app.use('/api/admin', adminRoutes);
+app.use('/api/pricing', pricingRoutes);
+app.use('/api/contact', contactRoutes);
+app.use('/api/analytics', analyticsRoutes);
+app.use('/api/ai', aiRoutes);
+app.use('/api/', userRoutes);
 
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
